@@ -2,6 +2,31 @@
 
 Mods for [Claude Code](https://claude.com/claude-code).
 
+## starship-statusline
+
+A status line in the style of a [starship](https://starship.rs) onedark powerline prompt: user, directory (truncated
+to the repo), jj status, detected languages, the model with its context fill, a pill per plan usage window
+(5-hour and 7-day, with the time to reset, yellow from 80% and red from 95%), and the active gcloud project and
+kube context on the right. Under it, the [context-graph](#context-graph) rows when that mod is installed.
+
+```
+ user  ~/develop   Opus 5.5 ctx 20%   5h 1% ↻3h35m   7d 0% ↻6d15h            my-project   my-cluster
+```
+
+Clone this repo and point `statusLine` in `~/.claude/settings.json` at the script:
+
+```json
+"statusLine": {
+  "type": "command",
+  "command": "bash /path/to/claude-mods/starship-statusline/statusline.sh",
+  "refreshInterval": 1
+}
+```
+
+It needs `jq`, `git`, a truecolor terminal and a [Nerd Font](https://www.nerdfonts.com). The jj segment needs
+[starship-jj](https://gitlab.com/lanastara_foss/starship-jj) and is left out without it; the gcloud and kube
+segments read `~/.config/gcloud` and `~/.kube/config` and are left empty without them.
+
 ## context-graph
 
 A powerline-style graph of the context window under your status line, split the way `/context` splits it
@@ -36,8 +61,8 @@ with `mcginleyr1/claude-mods`, then Add plugin.
 ### Draw it in your status line
 
 The mod only writes the breakdown, to `/tmp/claude-context-graph/<session_id>.json`; `context-graph/statusline.sh`
-draws it. Clone this repo (or copy that script), and at the end of your status line script pipe the status
-line's JSON into it:
+draws it. [starship-statusline](#starship-statusline) already calls it. For a status line of your own, clone this
+repo (or copy that script), and at the end of your status line script pipe the status line's JSON into it:
 
 ```bash
 input=$(cat)
