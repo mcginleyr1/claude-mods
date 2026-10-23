@@ -3,6 +3,8 @@
 export LC_ALL=en_US.UTF-8
 input=$(cat)
 cwd=$(jq -r '.workspace.current_dir // .cwd' <<< "$input")
+# git reports the repo root with symlinks resolved (/tmp is /private/tmp on macOS), so compare against the same
+cwd=$(cd "$cwd" 2>/dev/null && pwd -P || echo "$cwd")
 model=$(jq -r '.model.display_name // empty' <<< "$input")
 used=$(jq -r '.context_window.used_percentage // empty' <<< "$input")
 
