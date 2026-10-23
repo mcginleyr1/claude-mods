@@ -9,9 +9,7 @@ to the repo), jj status, detected languages, the model with its context fill, a 
 (5-hour and 7-day, with the time to reset, yellow from 80% and red from 95%), and the active gcloud project and
 kube context on the right. Under it, the [context-graph](#context-graph) rows when that mod is installed.
 
-```
- user  ~/develop   Opus 5.5 ctx 20%   5h 1% ↻3h35m   7d 0% ↻6d15h            my-project   my-cluster
-```
+![The starship status line, with the context-graph rows under it](docs/starship-statusline.svg)
 
 Clone this repo and point `statusLine` in `~/.claude/settings.json` at the script:
 
@@ -34,10 +32,7 @@ A powerline-style graph of the context window under your status line, split the 
 showing `used/window percent` that turns yellow at 60% and red at 80%. A legend row with each category's
 tokens and the compaction threshold shows or hides with `/context-legend`, or a key you bind to it.
 
-```
-◖████▌▌▌██████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░╱╱╱◗ ◖ 198.8k/1M 20% ◗
-● system 4.2k  ● tools 28.8k  ● mcp 666  ● skills 9.9k  ● messages 151.6k  ● free 768.2k  ╱ compact at 967k
-```
+![The context graph with its legend](docs/context-graph.svg)
 
 ### Install
 
@@ -90,3 +85,9 @@ for the toggle to show within a second:
 ```json
 "statusLine": { "type": "command", "command": "bash /path/to/your-statusline.sh", "refreshInterval": 1 }
 ```
+
+## The images
+
+`docs/demo.sh` draws the images above from the scripts themselves, run in a sandbox with placeholder names and
+sample usage, each glyph an outline from JetBrains Mono Nerd Font so they look the same without the font. Run it
+again after changing the look: `bash docs/demo.sh`.
