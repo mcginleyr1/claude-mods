@@ -1,0 +1,5 @@
+{
+  "name": "context-graph",
+  "version": "0.2.0",
+  "description": "Feeds the status line a /context breakdown per session, drawn as a graph under the starship line; /context-legend toggles its legend"
+}

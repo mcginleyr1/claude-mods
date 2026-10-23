@@ -1,0 +1,12 @@
+{
+  "name": "claude-mods",
+  "owner": { "name": "mcginleyr1" },
+  "description": "Mods for Claude Code",
+  "plugins": [
+    {
+      "name": "context-graph",
+      "source": "./context-graph",
+      "description": "Context window graph for the status line, split by /context category, with a toggleable legend"
+    }
+  ]
+}
